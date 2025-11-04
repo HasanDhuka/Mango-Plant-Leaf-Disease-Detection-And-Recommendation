@@ -38,7 +38,7 @@ def create_model():
     x = GlobalAveragePooling2D()(x)
     x = Dense(512, activation='relu')(x)
     x = Dropout(0.3)(x)
-    predictions = Dense(6, activation='softmax')(x)  # 6 classes (Anthracnose, Cutting Weevil, Die Back, Gall Midge, Powdery Mildew, Sooty Mould)
+    predictions = Dense(8, activation='softmax')(x)  # 8 classes (Anthracnose, Cutting Weevil, Die Back, Gall Midge, Powdery Mildew, Sooty Mould, Healthy, Bacterial Canker)
     
     # Create the full model
     model = Model(inputs=base_model.input, outputs=predictions)
@@ -67,7 +67,7 @@ def prepare_data():
     valid_datagen = ImageDataGenerator(rescale=1./255)
     
     # Base directory for the dataset
-    base_dir = Path('E:\hasan\final year project mango enhancement version\dataset')
+    base_dir = Path('dataset')
     
     # Create generators
     train_generator = train_datagen.flow_from_directory(
@@ -89,7 +89,7 @@ def prepare_data():
 def train_model():
     """Train the model with support for resuming"""
     # Create model directory if it doesn't exist
-    model_dir = Path('../models')
+    model_dir = Path('models')
     model_dir.mkdir(exist_ok=True)
     
     checkpoint_dir = model_dir / 'checkpoints'

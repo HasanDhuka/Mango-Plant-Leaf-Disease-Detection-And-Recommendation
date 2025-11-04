@@ -1,0 +1,12 @@
+streamlit
+tensorflow
+gradio
+Pillow
+numpy
+opencv-python
+pandas
+deep_translator
+reportlab
+scikit-learn
+playwright
+kaggle
